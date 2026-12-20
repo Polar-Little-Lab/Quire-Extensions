@@ -16,6 +16,20 @@ export function pattern(source, exact = true) {
     v = "\\n\\r\\f\\v\\u0085\\u2028\\u2029";
   for (let i = 0; i < source.length; i++) {
     let c = source[i];
+    if (cls && c === "[") {
+      const match=/^\[:([a-z]+):\]/.exec(source.slice(i));
+      if(match){
+        const classes={alpha:"\\p{L}", alnum:"\\p{L}\\p{N}", digit:"0-9",
+          lower:"\\p{Ll}", upper:"\\p{Lu}", blank:h, space:"\\s", word:"\\p{L}\\p{M}\\p{N}_",
+          xdigit:"0-9A-Fa-f", cntrl:"\\p{Cc}", punct:"\\p{P}\\p{S}"};
+        if(!Object.hasOwn(classes,match[1]))throw Error("지원하지 않는 POSIX 문자 클래스입니다.");
+        out+=classes[match[1]]; i+=match[0].length-1;continue;
+      }
+    }
+    if(!cls && c==="(" && source.startsWith("(?'",i)){
+      const name=/^\(\?'([a-zA-Z_]\w*)'/.exec(source.slice(i));
+      if(name){out+="(?<"+name[1]+">";i+=name[0].length-1;continue;}
+    }
     if (c === "[") cls = true;
     if (c === "]") cls = false;
     if (c !== "\\" || i + 1 === source.length) {
@@ -23,6 +37,14 @@ export function pattern(source, exact = true) {
       continue;
     }
     const k = source[++i];
+    if (!cls && k==="k" && source[i+1]==="'") {
+      const name=/^'([a-zA-Z_]\w*)'/.exec(source.slice(i+1));
+      if(name){out+="\\k<"+name[1]+">"; i+=name[0].length;continue;}
+    }
+    if(k==="x" && source[i+1]==="{") {
+      const hex=/^\{([a-fA-F0-9]{1,6})\}/.exec(source.slice(i+1));
+      if(hex){out+="\\u"+hex[0]; i+=hex[0].length;continue;}
+    }
     if (k === "Q" && !cls) {
       let end = source.indexOf("\\E", i + 1);
       if (end === -1) end = source.length;
