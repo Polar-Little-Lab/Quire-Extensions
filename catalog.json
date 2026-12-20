@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "revision": "c13ee7ba6173d9949d17c05be0d407b6cc4b20a0",
+  "entries": [
+    {
+      "format": 1,
+      "id": "community.bullet",
+      "name": "Markdown 목록",
+      "author": "Polar Little Lab",
+      "version": "1.0.0",
+      "description": "내용이 있는 줄을 글머리 기호 목록으로 만듭니다.",
+      "sha256": "991b9c0204d15faf769ddc7f294a345bd93b12b1e753ab8d7104a1ae7f5585aa"
+    },
+    {
+      "format": 1,
+      "id": "community.checklist",
+      "name": "작업 목록 만들기",
+      "author": "Polar Little Lab",
+      "version": "1.0.0",
+      "description": "각 줄 앞에 Markdown 체크박스를 붙입니다.",
+      "sha256": "8cadc751a5cc381b3dba2f9c01eee4e7b0c2cccd889b66ad933f981d141733b2"
+    },
+    {
+      "format": 1,
+      "id": "community.spaces",
+      "name": "연속 공백 줄이기",
+      "author": "Polar Little Lab",
+      "version": "1.0.0",
+      "description": "두 칸 이상의 연속된 공백을 한 칸으로 줄입니다.",
+      "sha256": "92f17ddef033630fcd849358819a45b0ea8d0c11e17927ca91e0c825415e8342"
+    },
+    {
+      "format": 1,
+      "id": "community.tabs",
+      "name": "TSV → 쉼표",
+      "author": "Polar Little Lab",
+      "version": "1.0.0",
+      "description": "탭을 쉼표로 바꿉니다. 따옴표 안의 탭도 포함합니다.",
+      "sha256": "1d8e7de5c1de269e86d934808325e8a247519bd5f5cebb58e20bfd86de3ed66f"
+    },
+    {
+      "format": 1,
+      "id": "community.unindent",
+      "name": "들여쓰기 제거",
+      "author": "Polar Little Lab",
+      "version": "1.0.0",
+      "description": "각 줄의 맨 앞 공백과 탭을 제거합니다.",
+      "sha256": "7a60f23d49d5bc926832c792875aa9a1e41312941cadb5b315312741d4d895ae"
+    },
+    {
+      "format": 1,
+      "id": "community.unquote",
+      "name": "인용 기호 해제",
+      "author": "Polar Little Lab",
+      "version": "1.0.0",
+      "description": "각 줄에서 첫 번째 Markdown 인용 기호를 제거합니다.",
+      "sha256": "9aef189017a54065d98564feb73caa9782044d10703c4b04aa99646361c43503"
+    }
+  ]
+}
