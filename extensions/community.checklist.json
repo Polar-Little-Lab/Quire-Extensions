@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "community.checklist",
+  "name": "작업 목록 만들기",
+  "author": "Polar Little Lab",
+  "version": "1.0.0",
+  "description": "각 줄 앞에 Markdown 체크박스를 붙입니다.",
+  "steps": [
+    {
+      "kind": "rx",
+      "find": "^(.+)$",
+      "replace": "- [ ] $1",
+      "rx": true,
+      "exact": true
+    }
+  ],
+  "example": {
+    "input": "검토",
+    "output": "- [ ] 검토"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "community.tabs",
+  "name": "TSV → 쉼표",
+  "author": "Polar Little Lab",
+  "version": "1.0.0",
+  "description": "탭을 쉼표로 바꿉니다. 따옴표 안의 탭도 포함합니다.",
+  "steps": [
+    {
+      "kind": "rx",
+      "find": "\\t",
+      "replace": ",",
+      "rx": true,
+      "exact": true
+    }
+  ],
+  "example": {
+    "input": "A\tB",
+    "output": "A,B"
+  }
+}

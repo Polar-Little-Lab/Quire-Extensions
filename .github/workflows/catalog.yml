@@ -1,0 +1,47 @@
+name: Quire catalog
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node sdk/build.js
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: quire-catalog
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node sdk/build.js
+      - name: Publish immutable paths then update signed index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref="catalog-$GITHUB_SHA"
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if ! gh release view "$ref" >/dev/null 2>&1; then
+            gh release create "$ref" dist/*.json --target "$GITHUB_SHA" --title "Quire catalog ${GITHUB_SHA:0:8}" --notes "JSON extensions for Quire"
+          fi
+          if ! gh api "$repo/git/ref/heads/catalog" >/dev/null 2>&1; then
+            gh api -X POST "$repo/git/refs" -f ref=refs/heads/catalog -f sha="$GITHUB_SHA" --silent
+          fi
+          path="$repo/contents/catalog.json"
+          args=()
+          if old=$(gh api "$path?ref=catalog" --jq .sha 2>/dev/null); then args+=(-f sha="$old"); fi
+          gh api -X PUT "$path" -f branch=catalog -f message="Catalog $GITHUB_SHA" -f content="$(base64 -w0 catalog.json)" "${args[@]}" --jq '.commit.sha'

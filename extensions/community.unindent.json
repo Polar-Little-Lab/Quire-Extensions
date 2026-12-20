@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "community.unindent",
+  "name": "들여쓰기 제거",
+  "author": "Polar Little Lab",
+  "version": "1.0.0",
+  "description": "각 줄의 맨 앞 공백과 탭을 제거합니다.",
+  "steps": [
+    {
+      "kind": "rx",
+      "find": "^[ \\t]+",
+      "replace": "",
+      "rx": true,
+      "exact": true
+    }
+  ],
+  "example": {
+    "input": "  first\n\tsecond",
+    "output": "first\nsecond"
+  }
+}

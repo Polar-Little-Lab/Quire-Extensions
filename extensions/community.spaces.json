@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "community.spaces",
+  "name": "연속 공백 줄이기",
+  "author": "Polar Little Lab",
+  "version": "1.0.0",
+  "description": "두 칸 이상의 연속된 공백을 한 칸으로 줄입니다.",
+  "steps": [
+    {
+      "kind": "rx",
+      "find": " {2,}",
+      "replace": " ",
+      "rx": true,
+      "exact": true
+    }
+  ],
+  "example": {
+    "input": "a   b",
+    "output": "a b"
+  }
+}

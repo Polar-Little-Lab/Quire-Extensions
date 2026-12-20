@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "community.bullet",
+  "name": "Markdown 목록",
+  "author": "Polar Little Lab",
+  "version": "1.0.0",
+  "description": "내용이 있는 줄을 글머리 기호 목록으로 만듭니다.",
+  "steps": [
+    {
+      "kind": "rx",
+      "find": "^(.+)$",
+      "replace": "- $1",
+      "rx": true,
+      "exact": true
+    }
+  ],
+  "example": {
+    "input": "one\ntwo",
+    "output": "- one\n- two"
+  }
+}

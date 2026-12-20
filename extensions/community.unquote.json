@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "community.unquote",
+  "name": "인용 기호 해제",
+  "author": "Polar Little Lab",
+  "version": "1.0.0",
+  "description": "각 줄에서 첫 번째 Markdown 인용 기호를 제거합니다.",
+  "steps": [
+    {
+      "kind": "rx",
+      "find": "^> ?",
+      "replace": "",
+      "rx": true,
+      "exact": true
+    }
+  ],
+  "example": {
+    "input": "> A\n> B",
+    "output": "A\nB"
+  }
+}
